@@ -27,6 +27,9 @@ class Etudiant implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $iut = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -95,5 +98,22 @@ class Etudiant implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
+    }
+
+    public function getIut(): ?string
+    {
+        return $this->iut;
+    }
+
+    public function setIut(string $iut): self
+    {
+        $this->iut = $iut;
+
+        return $this;
+    }
+
+    public function __toString()
+    {
+        return $this->getIut();
     }
 }
